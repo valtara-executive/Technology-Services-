@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Veterinaria Alaia — Guadalajara</title>
+<meta name="description" content="Clínica Veterinaria Alaia en Guadalajara: consulta general, cirugía, urgencias 24h, estética y hospedaje para mascotas. Agenda tu cita hoy.">
+<link rel="preconnect" href="https://picsum.photos">
+<link rel="preconnect" href="https://i.pravatar.cc">
+<style>
+/* =========================================================
+   RESET
+========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{min-height:100vh;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,textarea,select{font:inherit;}
+ul,ol{list-style:none;}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+/* =========================================================
+   TOKENS — paleta cálida clínica: crema, teal confianza, coral cariño
+========================================================= */
+:root{
+  --ink:#132420;
+  --paper-alt:#173832;
+  --paper-alt-2:#1E453D;
+  --paper-alt-3:#255249;
+  --paper:#F4EFE4;
+  --cream-field:#F4EFE4;
+  --teal:#3FC9A8;
+  --teal-soft:#7EE0C6;
+  --coral:#FF8264;
+  --coral-soft:#FFA48C;
+  --gold:#F2B705;
+  --green:#8FBF6C;
+  --steel:#A9C7BE;
+  --steel-dim:#5E8378;
+  --line:rgba(244,239,228,0.12);
+  --line-strong:rgba(244,239,228,0.22);
+  --display:'Vet-Display', Arial, sans-serif;
+  --body:'Vet-Body', Arial, sans-serif;
+  --radius-s:8px;
+  --radius-m:16px;
+  --shadow-hard:6px 6px 0 rgba(0,0,0,0.28);
+  --shadow-hard-sm:3px 3px 0 rgba(0,0,0,0.24);
+}
+@font-face{font-family:'Vet-Display';src:local('Poppins'),local('Arial');font-weight:600 800;}
+@font-face{font-family:'Vet-Body';src:local('Inter'),local('Arial');font-weight:400 700;}
+
+body{font-family:var(--body), Arial, sans-serif;background:var(--ink);color:var(--paper);}
+h1,h2,h3,.disp{font-family:var(--display), Arial, sans-serif;letter-spacing:-0.01em;font-weight:800;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--teal);color:var(--ink);padding:10px 16px;z-index:9999;font-weight:800;}
+.skip-link:focus{left:8px;top:8px;}
+.wrap{max-width:1360px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px);}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:0.74rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:14px;}
+.eyebrow::before{content:"🐾";font-size:0.9rem;}
+.eyebrow.on-light{color:#1a7a63;}
+
+.btn-solid-teal{padding:14px 26px;background:var(--teal);color:var(--ink);border-radius:999px;font-weight:800;font-size:0.86rem;display:inline-flex;align-items:center;gap:9px;transition:background .2s, transform .15s;}
+.btn-solid-teal:hover{background:var(--teal-soft);transform:translateY(-1px);}
+.btn-solid-teal:disabled{opacity:0.5;cursor:not-allowed;}
+.btn-outline-cream{padding:13px 24px;border:2px solid var(--line-strong);color:var(--paper);border-radius:999px;font-weight:700;font-size:0.84rem;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline-cream:hover{border-color:var(--teal);color:var(--teal-soft);}
+.btn-outline-coral{padding:13px 24px;border:2px solid var(--coral);color:var(--coral-soft);border-radius:999px;font-weight:700;font-size:0.84rem;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline-coral:hover{background:rgba(255,130,100,0.1);}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(19,36,32,0.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line-strong);}
+.site-header-inner{display:flex;align-items:center;gap:24px;padding:14px 0;}
+.site-logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.1rem;flex-shrink:0;}
+.site-logo .mark{width:34px;height:34px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.site-nav{display:flex;gap:26px;font-size:0.85rem;font-weight:700;flex:1;}
+.site-nav a{padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;}
+.site-nav a:hover{border-color:var(--teal);}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0;}
+.header-icon-link{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--steel);transition:all .15s;}
+.header-icon-link:hover{color:var(--teal);border-color:var(--teal);}
+.header-icon-link svg{width:18px;height:18px;}
+.header-icon-link .badge-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;background:var(--coral);color:#fff;font-size:0.62rem;font-weight:800;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);}
+.btn-login{font-size:0.82rem;font-weight:800;color:var(--paper);padding:10px 16px;border:2px solid var(--line-strong);border-radius:999px;}
+.btn-login:hover{border-color:var(--steel);}
+
+@media (max-width:1080px){ .site-nav{display:none;} }
+@media (max-width:640px){
+  .btn-login{display:none;}
+  .header-actions .btn-solid-teal span{display:none;}
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.45) saturate(1.1) contrast(1.05);}
+.hero-paw-strip{position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(45deg,var(--teal) 0 18px, var(--ink) 18px 36px);z-index:2;}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(19,36,32,0.97), rgba(19,36,32,0.2) 58%);z-index:1;}
+.hero-inner{position:relative;z-index:2;padding:80px 0 60px;width:100%;}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4.8rem);line-height:0.98;max-width:16ch;margin-bottom:22px;}
+.hero h1 span{color:var(--teal-soft);}
+.hero p{font-size:1.05rem;line-height:1.6;max-width:52ch;opacity:0.92;font-weight:400;margin-bottom:30px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid rgba(244,239,228,0.22);padding-top:22px;}
+.hero-stat{padding-right:20px;border-right:1px solid rgba(244,239,228,0.18);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat b{display:block;font-family:var(--display);font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--teal-soft);}
+.hero-stat span{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.8;}
+
+@media (max-width:760px){
+  .hero-stats{grid-template-columns:1fr 1fr;gap:16px 0;}
+  .hero-stat{border-right:none;padding-right:0;}
+}
+
+/* =========================================================
+   CATÁLOGO DE SERVICIOS
+========================================================= */
+.catalogo-section{padding:76px 0 90px;}
+.catalogo-head{margin-bottom:28px;}
+.catalogo-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:10px;}
+.catalogo-head p{font-size:0.95rem;color:var(--steel);max-width:60ch;}
+
+.catalogo-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.cat-search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:999px;padding:12px 18px;}
+.cat-search svg{width:17px;height:17px;color:var(--steel);flex-shrink:0;}
+.cat-search input{flex:1;background:none;border:none;color:var(--paper);font-size:0.88rem;}
+.cat-search input::placeholder{color:var(--steel-dim);}
+.cat-sort select{padding:12px 14px;background:var(--paper-alt);border:2px solid var(--line-strong);color:var(--paper);border-radius:var(--radius-s);font-size:0.84rem;font-weight:700;}
+.filtros-toggle-btn{display:none;padding:12px 16px;background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:999px;font-size:0.84rem;font-weight:800;align-items:center;gap:8px;}
+.filtros-toggle-btn svg{width:16px;height:16px;}
+
+.catalogo-layout{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:start;}
+.filtros-panel{background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:var(--radius-m);padding:22px;position:sticky;top:88px;}
+.filtro-group{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.filtro-group:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.filtro-group h4{font-size:0.76rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--steel);margin-bottom:12px;font-weight:800;}
+.filtro-check{display:flex;align-items:center;gap:9px;font-size:0.85rem;padding:6px 0;cursor:pointer;}
+.filtro-check input{accent-color:var(--teal);width:16px;height:16px;flex-shrink:0;}
+.filtro-check .fc-count{margin-left:auto;font-size:0.74rem;color:var(--steel-dim);}
+.range-row{display:flex;gap:8px;align-items:center;}
+.range-row select{flex:1;padding:9px 10px;background:var(--paper-alt-2);border:2px solid var(--line-strong);color:var(--paper);border-radius:var(--radius-s);font-size:0.8rem;}
+.range-row span{color:var(--steel);font-size:0.8rem;}
+.filtro-clear-btn{width:100%;padding:10px;border:2px solid var(--line-strong);border-radius:999px;font-size:0.78rem;font-weight:800;color:var(--steel);text-transform:uppercase;margin-top:4px;}
+.filtro-clear-btn:hover{border-color:var(--coral);color:var(--coral-soft);}
+
+.catalogo-results-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.catalogo-count{font-size:0.86rem;color:var(--steel);}
+.catalogo-count strong{color:var(--paper);}
+.compare-mode-toggle{display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:700;color:var(--steel);}
+.compare-mode-toggle input{accent-color:var(--teal);width:16px;height:16px;}
+
+.obras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.obra-card{background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:var(--radius-m);overflow:hidden;transition:transform .2s ease, border-color .2s ease;position:relative;cursor:pointer;}
+.obra-card:hover{transform:translateY(-3px);border-color:var(--teal);}
+.obra-card-img-wrap{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.obra-card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.obra-card:hover .obra-card-img-wrap img{transform:scale(1.06);}
+.obra-card-status{position:absolute;top:12px;left:12px;font-size:0.66rem;font-weight:800;text-transform:uppercase;padding:5px 10px;border-radius:999px;z-index:2;}
+.obra-card-status.entregada{background:rgba(143,191,108,0.92);color:#12180c;}
+.obra-card-status.obra{background:rgba(63,201,168,0.92);color:#0c1517;}
+.obra-card-status.proxima{background:rgba(242,183,5,0.92);color:#1A1508;}
+.obra-card-fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(19,36,32,0.65);display:flex;align-items:center;justify-content:center;color:#fff;z-index:2;transition:background .15s;}
+.obra-card-fav:hover{background:rgba(19,36,32,0.9);}
+.obra-card-fav svg{width:16px;height:16px;transition:all .15s;}
+.obra-card-fav.is-fav svg{fill:var(--coral);stroke:var(--coral);}
+.obra-card-compare-check{position:absolute;bottom:10px;right:10px;z-index:2;display:none;}
+.obra-card-compare-check.show{display:flex;align-items:center;gap:6px;background:rgba(19,36,32,0.75);padding:6px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;color:#fff;}
+.obra-card-compare-check input{accent-color:var(--teal);width:15px;height:15px;}
+.obra-card-body{padding:16px;}
+.obra-card-cat{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--teal-soft);}
+.obra-card-name{font-family:var(--display);font-size:1.05rem;margin:6px 0 4px;line-height:1.15;}
+.obra-card-loc{font-size:0.8rem;color:var(--steel);margin-bottom:12px;}
+.obra-card-meta-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;}
+.obra-card-price{font-family:var(--display);font-size:0.95rem;color:var(--paper);}
+.obra-card-price span{display:block;font-size:0.66rem;color:var(--steel-dim);text-transform:uppercase;font-weight:400;font-family:var(--body);}
+.obra-card-m2{font-size:0.78rem;color:var(--steel);}
+
+.load-more-wrap{text-align:center;margin-top:36px;}
+.empty-catalogo{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--steel);}
+.empty-catalogo svg{width:52px;height:52px;margin:0 auto 16px;opacity:0.5;}
+
+.filtros-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;display:none;}
+.filtros-modal-backdrop.is-open{display:block;}
+.filtros-modal-sheet{position:fixed;bottom:0;left:0;right:0;max-height:82vh;background:var(--paper-alt);border-radius:20px 20px 0 0;overflow-y:auto;padding:22px;z-index:401;border-top:2px solid var(--line-strong);}
+.filtros-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.filtros-modal-close{width:34px;height:34px;border-radius:50%;background:var(--paper-alt-2);display:flex;align-items:center;justify-content:center;}
+
+@media (max-width:1100px){ .obras-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:900px){
+  .catalogo-layout{grid-template-columns:1fr;}
+  .filtros-panel{display:none;}
+  .filtros-toggle-btn{display:inline-flex;}
+}
+@media (max-width:640px){
+  .obras-grid{grid-template-columns:1fr;}
+  .catalogo-toolbar{flex-direction:column;align-items:stretch;}
+}
+
+/* =========================================================
+   MODAL DE DETALLE DE SERVICIO
+========================================================= */
+.mkt-backdrop{position:fixed;inset:0;background:rgba(19,36,32,0.85);z-index:550;display:none;align-items:flex-start;justify-content:center;padding:5vh 20px;overflow-y:auto;}
+.mkt-backdrop.is-open{display:flex;}
+.mkt-modal{background:var(--paper-alt);border:2px solid var(--line-strong);color:var(--paper);max-width:980px;width:100%;border-radius:var(--radius-m);overflow:hidden;position:relative;margin-bottom:5vh;box-shadow:0 30px 80px rgba(0,0,0,0.55);}
+.mkt-close{position:absolute;top:16px;right:16px;z-index:6;width:38px;height:38px;border-radius:50%;background:rgba(19,36,32,0.75);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.mkt-close:hover{background:var(--coral);}
+.mkt-gallery{position:relative;aspect-ratio:16/9;background:var(--paper-alt-2);}
+.mkt-gallery img{width:100%;height:100%;object-fit:cover;}
+.mkt-gallery-nav{position:absolute;bottom:14px;right:14px;display:flex;gap:6px;z-index:3;}
+.mkt-gallery-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;}
+.mkt-gallery-dot.is-active{background:#fff;}
+.mkt-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(19,36,32,0.6);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;}
+.mkt-gallery-arrow.prev{left:14px;}
+.mkt-gallery-arrow.next{right:14px;}
+.mkt-gallery-status{position:absolute;top:14px;left:14px;font-size:0.68rem;font-weight:800;text-transform:uppercase;padding:5px 10px;border-radius:999px;z-index:3;}
+.mkt-gallery-status.entregada{background:rgba(143,191,108,0.92);color:#12180c;}
+.mkt-gallery-status.obra{background:rgba(63,201,168,0.92);color:#0c1517;}
+.mkt-gallery-status.proxima{background:rgba(242,183,5,0.92);color:#1A1508;}
+.mkt-body{padding:30px clamp(20px,4vw,42px) 38px;}
+.mkt-tag{display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:8px;}
+.mkt-title{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:6px;}
+.mkt-loc{font-size:0.9rem;color:var(--steel);margin-bottom:20px;}
+.mkt-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.mkt-price{font-family:var(--display);font-size:1.6rem;color:var(--teal-soft);}
+.mkt-price-label{font-size:0.78rem;color:var(--steel);text-transform:uppercase;letter-spacing:0.03em;}
+.mkt-meta-row{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.mkt-meta-item b{display:block;font-size:1.15rem;font-family:var(--display);}
+.mkt-meta-item span{font-size:0.7rem;text-transform:uppercase;color:var(--steel);letter-spacing:0.03em;}
+.mkt-desc p{font-size:0.95rem;line-height:1.75;margin-bottom:14px;max-width:68ch;color:var(--paper);}
+.mkt-options{margin-top:24px;}
+.mkt-options h4{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;color:var(--steel);}
+.mkt-options ul{display:flex;flex-direction:column;gap:9px;margin-bottom:12px;}
+.mkt-options li{display:flex;gap:10px;font-size:0.9rem;align-items:flex-start;}
+.mkt-options li::before{content:"✓";color:var(--teal-soft);font-weight:800;flex-shrink:0;}
+.mkt-testi{background:var(--paper-alt-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:18px;margin-top:24px;display:flex;gap:14px;align-items:flex-start;}
+.mkt-testi img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.mkt-testi .mt-stars{color:var(--gold);font-size:0.8rem;margin-bottom:4px;}
+.mkt-testi p{font-size:0.86rem;line-height:1.6;color:var(--paper);font-style:italic;margin-bottom:6px;}
+.mkt-testi span{font-size:0.78rem;color:var(--steel);font-weight:700;}
+.mkt-note{display:flex;gap:10px;padding:12px 14px;background:rgba(255,130,100,0.1);border:1px solid rgba(255,130,100,0.3);border-radius:var(--radius-s);margin-top:20px;font-size:0.82rem;color:var(--coral-soft);}
+.mkt-note svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;}
+.mkt-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;margin-bottom:34px;}
+.mkt-related h4{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;color:var(--steel);}
+.mkt-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.mkt-related-card{cursor:pointer;border-radius:var(--radius-s);overflow:hidden;background:var(--paper-alt-2);border:1px solid var(--line);}
+.mkt-related-card img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.mkt-related-card .r-info{padding:10px 12px;}
+.mkt-related-card .r-name{font-size:0.84rem;font-weight:700;margin-bottom:2px;}
+.mkt-related-card .r-loc{font-size:0.74rem;color:var(--steel);}
+
+@media (max-width:640px){
+  .mkt-related-grid{grid-template-columns:1fr;}
+  .mkt-meta-row{gap:16px;}
+}
+
+/* =========================================================
+   CÓMO TRABAJAMOS / PROCESO
+========================================================= */
+.como-section{padding:80px 0;background:var(--paper-alt);}
+.como-head{max-width:60ch;margin-bottom:44px;}
+.como-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:12px;}
+.como-head p{font-size:0.95rem;color:var(--steel);}
+.proceso-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.proceso-step{background:var(--paper-alt-2);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;}
+.proceso-step .num{display:block;font-family:var(--display);font-size:1.6rem;color:var(--teal-soft);margin-bottom:10px;}
+.proceso-step h3{font-size:1.05rem;margin-bottom:8px;}
+.proceso-step p{font-size:0.88rem;color:var(--steel);line-height:1.55;}
+@media (max-width:900px){ .proceso-steps{grid-template-columns:1fr 1fr;} }
+@media (max-width:640px){ .proceso-steps{grid-template-columns:1fr;} }
+
+/* =========================================================
+   CONFIANZA / URGENCIAS
+========================================================= */
+.seguridad-section{padding:80px 0;}
+.seguridad-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.seguridad-list{margin-top:18px;display:flex;flex-direction:column;gap:14px;}
+.seguridad-list li{display:flex;gap:12px;font-size:0.9rem;line-height:1.5;color:var(--paper);}
+.seguridad-list li svg{width:22px;height:22px;color:var(--teal-soft);flex-shrink:0;margin-top:1px;}
+.seguridad-stats-row{display:flex;gap:34px;margin-top:26px;}
+.seguridad-stat b{display:block;font-family:var(--display);font-size:1.8rem;color:var(--teal-soft);}
+.seguridad-stat span{font-size:0.72rem;text-transform:uppercase;color:var(--steel);letter-spacing:0.04em;}
+.seguridad-img{border-radius:var(--radius-m);overflow:hidden;aspect-ratio:4/3;}
+.seguridad-img img{width:100%;height:100%;object-fit:cover;}
+@media (max-width:900px){ .seguridad-grid{grid-template-columns:1fr;} .seguridad-img{order:-1;} }
+
+/* =========================================================
+   TESTIMONIOS
+========================================================= */
+.testimonios-section{padding:70px 0 90px;background:var(--paper-alt);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px;}
+.testi-card{background:var(--paper-alt-2);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;}
+.testi-stars{color:var(--gold);font-size:0.9rem;margin-bottom:10px;}
+.testi-text{font-size:0.92rem;line-height:1.65;font-style:italic;margin-bottom:18px;color:var(--paper);}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.testi-person img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+.testi-person b{display:block;font-size:0.88rem;}
+.testi-person span{font-size:0.76rem;color:var(--steel);}
+@media (max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+
+/* =========================================================
+   WIZARD DE CITA
+========================================================= */
+.cotizar-section{padding:80px 0 100px;}
+.wizard-shell{max-width:780px;margin:0 auto;background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:var(--radius-m);overflow:hidden;}
+.wizard-progress{display:flex;gap:4px;padding:20px 24px 0;}
+.wizard-progress .wp-seg{flex:1;height:5px;border-radius:99px;background:var(--line-strong);}
+.wizard-progress .wp-seg.is-done{background:var(--teal);}
+.wizard-body{padding:28px clamp(20px,4vw,36px) 34px;}
+.wizard-step{display:none;}
+.wizard-step.is-active{display:block;}
+.wizard-step h3{font-size:1.3rem;margin-bottom:6px;}
+.ws-sub{font-size:0.88rem;color:var(--steel);margin-bottom:22px;}
+.opcion-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.opcion-card{text-align:left;background:var(--paper-alt-2);border:2px solid var(--line-strong);border-radius:var(--radius-s);padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s, background .15s;}
+.opcion-card svg{width:26px;height:26px;color:var(--teal-soft);}
+.opcion-card b{font-size:0.95rem;}
+.opcion-card span{font-size:0.78rem;color:var(--steel);}
+.opcion-card:hover{border-color:var(--teal);}
+.opcion-card.is-selected{border-color:var(--teal);background:rgba(63,201,168,0.1);}
+.form-row{margin-bottom:16px;}
+.form-row label{display:block;font-size:0.82rem;font-weight:700;margin-bottom:7px;color:var(--steel);}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:12px 14px;background:var(--paper-alt-2);border:2px solid var(--line-strong);border-radius:var(--radius-s);color:var(--paper);font-size:0.9rem;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--teal);}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.wizard-summary{background:var(--paper-alt-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:18px;margin-bottom:20px;}
+.wizard-summary .ws-row{display:flex;justify-content:space-between;font-size:0.86rem;padding:7px 0;border-bottom:1px solid var(--line);}
+.wizard-summary .ws-row:last-child{border-bottom:none;}
+.wizard-summary .ws-row b{color:var(--paper);}
+.wizard-nav{display:flex;justify-content:space-between;margin-top:26px;gap:12px;}
+.wizard-success{text-align:center;padding:20px 0;}
+.wizard-success svg{width:60px;height:60px;color:var(--teal-soft);margin:0 auto 18px;}
+.wizard-success h3{margin-bottom:10px;}
+.wizard-success p{color:var(--steel);font-size:0.92rem;max-width:44ch;margin:0 auto;}
+@media (max-width:640px){ .opcion-cards{grid-template-columns:1fr;} .form-grid-2{grid-template-columns:1fr;} }
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.site-footer{background:var(--paper-alt);border-top:2px solid var(--line-strong);padding:60px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.footer-brand .site-logo{margin-bottom:14px;}
+.footer-brand p{font-size:0.88rem;color:var(--steel);line-height:1.6;max-width:34ch;}
+.footer-col h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--steel);margin-bottom:14px;}
+.footer-col ul{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:0.86rem;color:var(--paper);}
+.footer-col a:hover{color:var(--teal-soft);}
+.footer-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:var(--steel-dim);}
+.footer-bottom a{color:var(--steel-dim);}
+.footer-bottom a:hover{color:var(--teal-soft);}
+@media (max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:560px){ .footer-grid{grid-template-columns:1fr;} }
+
+/* =========================================================
+   DRAWERS (favoritos / comparador)
+========================================================= */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:600;display:none;}
+.drawer-backdrop.is-open{display:block;}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper-alt);border-left:2px solid var(--line-strong);z-index:601;display:flex;flex-direction:column;}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);}
+.drawer-head h3{font-size:1.1rem;}
+.drawer-close{width:34px;height:34px;border-radius:50%;background:var(--paper-alt-2);display:flex;align-items:center;justify-content:center;}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 22px;}
+.drawer-empty{text-align:center;padding:50px 20px;color:var(--steel);}
+.drawer-empty svg{width:46px;height:46px;margin:0 auto 14px;opacity:0.5;}
+.fav-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+.fav-item img{width:64px;height:52px;object-fit:cover;border-radius:var(--radius-s);}
+.fav-item .fi-info b{display:block;font-size:0.88rem;}
+.fav-item .fi-info span{font-size:0.76rem;color:var(--steel);}
+.fi-remove{width:28px;height:28px;border-radius:50%;background:var(--paper-alt-2);color:var(--steel);}
+.fi-remove:hover{color:var(--coral);}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.compare-table th,.compare-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.compare-table th{color:var(--steel);font-weight:700;width:110px;}
+.compare-table img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-s);margin-bottom:6px;}
+
+/* =========================================================
+   TOASTS
+========================================================= */
+.toast-stack{position:fixed;bottom:22px;left:22px;z-index:900;display:flex;flex-direction:column;gap:10px;max-width:340px;}
+.toast{background:var(--teal);color:var(--ink);padding:14px 16px;border-radius:var(--radius-s);display:flex;gap:10px;align-items:flex-start;font-size:0.86rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:toast-in .25s ease;}
+.toast svg{width:18px;height:18px;flex-shrink:0;}
+.toast.leaving{animation:toast-out .25s ease forwards;}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes toast-out{to{opacity:0;transform:translateY(10px);}}
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+.chat-launcher{position:fixed;bottom:22px;right:22px;width:60px;height:60px;border-radius:50%;background:var(--teal);color:var(--ink);display:flex;align-items:center;justify-content:center;z-index:700;box-shadow:0 10px 30px rgba(0,0,0,0.35);}
+.chat-launcher svg{width:26px;height:26px;}
+.chat-launcher:hover{background:var(--teal-soft);}
+.chat-window{position:fixed;bottom:96px;right:22px;width:360px;max-width:90vw;height:520px;max-height:76vh;background:var(--paper-alt);border:2px solid var(--line-strong);border-radius:var(--radius-m);z-index:701;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.chat-window.is-open{display:flex;}
+.chat-head{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--paper-alt-2);border-bottom:1px solid var(--line);}
+.chat-head .ch-avatar{width:34px;height:34px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.chat-head b{font-size:0.9rem;display:block;}
+.chat-head span{font-size:0.72rem;color:var(--teal-soft);}
+.chat-close{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--paper-alt-3);display:flex;align-items:center;justify-content:center;}
+.chat-body{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+.chat-msg{max-width:82%;padding:11px 14px;border-radius:14px;font-size:0.86rem;line-height:1.5;}
+.chat-msg.bot{background:var(--paper-alt-2);align-self:flex-start;border-bottom-left-radius:4px;}
+.chat-msg.user{background:var(--teal);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px;font-weight:600;}
+.chat-msg-img{margin-top:10px;border-radius:var(--radius-s);overflow:hidden;}
+.chat-msg-img img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.chat-msg-img span{display:block;font-size:0.7rem;color:var(--steel);padding:6px 2px 0;}
+.chat-typing{align-self:flex-start;background:var(--paper-alt-2);padding:12px 16px;border-radius:14px;display:flex;gap:5px;}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--steel);animation:typing-bounce 1.2s infinite;}
+.chat-typing span:nth-child(2){animation-delay:0.15s;}
+.chat-typing span:nth-child(3){animation-delay:0.3s;}
+@keyframes typing-bounce{0%,60%,100%{transform:translateY(0);opacity:0.5;}30%{transform:translateY(-4px);opacity:1;}}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;}
+.chat-quick.is-hidden{display:none;}
+.chat-quick button{font-size:0.76rem;padding:8px 12px;background:var(--paper-alt-2);border:1px solid var(--line-strong);border-radius:999px;color:var(--paper);}
+.chat-quick button:hover{border-color:var(--teal);}
+.chat-input-row{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);}
+.chat-input-row input{flex:1;padding:11px 14px;background:var(--paper-alt-2);border:2px solid var(--line-strong);border-radius:999px;color:var(--paper);font-size:0.86rem;}
+.chat-input-row input:focus{border-color:var(--teal);}
+.chat-send-btn{width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chat-send-btn svg{width:18px;height:18px;}
+@media (max-width:480px){ .chat-window{right:10px;bottom:86px;width:calc(100vw - 20px);} .chat-launcher{right:16px;bottom:16px;} }
+
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a href="#" class="site-logo"><span class="mark">🐾</span> Alaia<span style="color:var(--teal-soft)">Vet</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="#catalogo">Servicios</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#confianza">Urgencias 24h</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#cita">Agendar cita</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-icon-link" id="fav-toggle-btn" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+        <span class="badge-count" id="fav-count" style="display:none;">0</span>
+      </button>
+      <button class="header-icon-link" id="compare-toggle-btn" aria-label="Comparador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        <span class="badge-count" id="compare-count" style="display:none;">0</span>
+      </button>
+      <a href="#" class="btn-login" id="login-link">Portal de dueños</a>
+      <a href="#cita" class="btn-solid-teal"><span>Agendar cita</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('https://picsum.photos/seed/alaia-vet-hero/1800/1400')"></div>
+  <div class="hero-paw-strip"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Clínica veterinaria · Guadalajara, Jalisco</span>
+    <h1>Cuidamos a tu mascota <span>como si fuera nuestra.</span></h1>
+    <p>Consulta general, cirugía, urgencias 24 horas, estética y hospedaje en un mismo lugar. Explora nuestros servicios, revisa disponibilidad real y agenda tu cita en minutos.</p>
+    <div class="hero-ctas">
+      <a href="#catalogo" class="btn-solid-teal">Explorar servicios</a>
+      <a href="#cita" class="btn-outline-cream">Agendar cita</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>12,400+</b><span>Mascotas atendidas</span></div>
+      <div class="hero-stat"><b>24/7</b><span>Urgencias todo el año</span></div>
+      <div class="hero-stat"><b>9</b><span>Médicos veterinarios</span></div>
+      <div class="hero-stat"><b>4.9★</b><span>Calificación de clientes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CATÁLOGO DE SERVICIOS
+========================================================= -->
+<section class="catalogo-section" id="catalogo">
+  <div class="wrap">
+    <div class="catalogo-head">
+      <span class="eyebrow">Catálogo de servicios</span>
+      <h2>Todo lo que tu mascota necesita, en un solo lugar</h2>
+      <p>Filtra por tipo de servicio, especie, urgencia y presupuesto. Cada ficha incluye galería, detalle completo y la opción de agendar directamente o platicar con nuestro asistente.</p>
+    </div>
+
+    <div class="catalogo-toolbar">
+      <div class="cat-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="cat-search-input" placeholder="Buscar servicio o padecimiento…">
+      </div>
+      <div class="cat-sort">
+        <select id="cat-sort-select">
+          <option value="reciente">Ordenar: más popular</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="m2-desc">Duración: mayor a menor</option>
+          <option value="m2-asc">Duración: menor a mayor</option>
+        </select>
+      </div>
+      <button class="filtros-toggle-btn" id="filtros-toggle-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtros
+      </button>
+    </div>
+
+    <div class="catalogo-layout">
+      <aside class="filtros-panel" id="filtros-panel-desktop"></aside>
+      <div>
+        <div class="catalogo-results-bar">
+          <div class="catalogo-count">Mostrando <strong id="results-showing">0</strong> de <strong id="results-total">0</strong> servicios</div>
+          <label class="compare-mode-toggle"><input type="checkbox" id="compare-mode-check"> Activar comparador</label>
+        </div>
+        <div class="obras-grid" id="obras-grid"></div>
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button class="btn-outline-cream" id="load-more-btn">Cargar más servicios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CÓMO TRABAJAMOS
+========================================================= -->
+<section class="como-section" id="como-trabajamos">
+  <div class="wrap">
+    <div class="como-head">
+      <span class="eyebrow">Proceso</span>
+      <h2>Así cuidamos a tu mascota, paso a paso</h2>
+      <p>Cada visita sigue el mismo protocolo clínico, sin importar si es consulta general o una cirugía. Historial clínico digital disponible para ti en todo momento.</p>
+    </div>
+    <div class="proceso-steps">
+      <div class="proceso-step"><span class="num">01</span><h3>Agenda tu cita</h3><p>Elige el servicio, la fecha y el horario disponible desde el sitio o por WhatsApp, sin llamadas ni esperas.</p></div>
+      <div class="proceso-step"><span class="num">02</span><h3>Historial clínico</h3><p>Registramos o actualizamos el expediente digital de tu mascota antes de la consulta para no perder tiempo valioso.</p></div>
+      <div class="proceso-step"><span class="num">03</span><h3>Valoración médica</h3><p>Exploración física completa por un médico veterinario certificado, con explicación clara de hallazgos y opciones.</p></div>
+      <div class="proceso-step"><span class="num">04</span><h3>Tratamiento o procedimiento</h3><p>Aplicamos el plan acordado contigo: medicación, cirugía, estética o el servicio que corresponda.</p></div>
+      <div class="proceso-step"><span class="num">05</span><h3>Seguimiento post-consulta</h3><p>Te enviamos indicaciones por escrito y damos seguimiento por WhatsApp durante la recuperación.</p></div>
+      <div class="proceso-step"><span class="num">06</span><h3>Recordatorios preventivos</h3><p>Te avisamos con anticipación sobre vacunas, desparasitación y chequeos anuales para que nunca se te pase nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     URGENCIAS / CONFIANZA
+========================================================= -->
+<section class="seguridad-section" id="confianza">
+  <div class="wrap">
+    <div class="seguridad-grid">
+      <div>
+        <span class="eyebrow">Urgencias 24 horas</span>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:16px;">Cuando es urgente, estamos despiertos</h2>
+        <p style="font-size:0.95rem;color:var(--steel);line-height:1.6;">Contamos con guardia médica permanente, quirófano equipado y banco de sangre canino y felino para emergencias reales, los 365 días del año.</p>
+        <ul class="seguridad-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Médico veterinario de guardia presencial toda la noche, no solo por teléfono.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>Quirófano y área de hospitalización equipados para cirugía de urgencia.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 14.5L16 10 4 20"/><path d="M15 6l4 4-2 2-4-4 2-2z"/></svg>Comunicación constante con el dueño durante todo el proceso de urgencia.</li>
+        </ul>
+        <div class="seguridad-stats-row">
+          <div class="seguridad-stat"><b>&lt;15 min</b><span>Tiempo de respuesta en urgencias</span></div>
+          <div class="seguridad-stat"><b>365</b><span>Días al año disponibles</span></div>
+        </div>
+      </div>
+      <div class="seguridad-img"><img src="https://picsum.photos/seed/alaia-vet-urgencias/900/700" alt="Médico veterinario atendiendo a una mascota"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TESTIMONIOS
+========================================================= -->
+<section class="testimonios-section" id="testimonios">
+  <div class="wrap">
+    <span class="eyebrow">Clientes</span>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);">Mascotas contentas, dueños tranquilos</h2>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     WIZARD DE CITA
+========================================================= -->
+<section class="cotizar-section" id="cita">
+  <div class="wrap">
+    <div class="como-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">Agenda tu cita</span>
+      <h2>Agenda en 4 pasos</h2>
+      <p style="margin:0 auto;">Sin costo por agendar. Recibirás confirmación al instante y te contactaremos para confirmar disponibilidad final.</p>
+    </div>
+
+    <div class="wizard-shell" id="wizard-shell">
+      <div class="wizard-progress" id="wizard-progress"></div>
+      <div class="wizard-body" id="wizard-body">
+
+        <div class="wizard-step is-active" data-step="1">
+          <h3>¿Qué necesita tu mascota?</h3>
+          <p class="ws-sub">Selecciona la opción que mejor describa la visita.</p>
+          <div class="opcion-cards" id="wizard-tipo-cards">
+            <button type="button" class="opcion-card" data-tipo="consulta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><b>Consulta general</b><span>Chequeo, malestar, revisión</span></button>
+            <button type="button" class="opcion-card" data-tipo="cirugia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><b>Cirugía</b><span>Esterilización u otro procedimiento</span></button>
+            <button type="button" class="opcion-card" data-tipo="estetica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg><b>Estética</b><span>Baño, corte, spa</span></button>
+            <button type="button" class="opcion-card" data-tipo="hospedaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M7 8V5a2 2 0 012-2h6a2 2 0 012 2v3"/></svg><b>Hospedaje</b><span>Estancia por días</span></button>
+          </div>
+        </div>
+
+        <div class="wizard-step" data-step="2">
+          <h3>Cuéntanos de tu mascota</h3>
+          <p class="ws-sub">Esta información nos ayuda a preparar la consulta.</p>
+          <div class="form-grid-2">
+            <div class="form-row"><label for="w-mascota">Nombre de tu mascota</label><input type="text" id="w-mascota" placeholder="Ej. Toby"></div>
+            <div class="form-row"><label for="w-especie">Especie</label>
+              <select id="w-especie"><option value="">Selecciona…</option><option>Perro</option><option>Gato</option><option>Ave</option><option>Otro</option></select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label for="w-edad">Edad aproximada</label><input type="text" id="w-edad" placeholder="Ej. 3 años"></div>
+            <div class="form-row"><label for="w-peso">Peso aproximado (kg)</label><input type="number" id="w-peso" placeholder="Ej. 8"></div>
+          </div>
+          <div class="form-row"><label for="w-motivo">Motivo de la visita</label><textarea id="w-motivo" rows="3" placeholder="Describe brevemente lo que necesita tu mascota"></textarea></div>
+        </div>
+
+        <div class="wizard-step" data-step="3">
+          <h3>Tus datos de contacto</h3>
+          <p class="ws-sub">Usaremos esta información solo para confirmar tu cita.</p>
+          <div class="form-grid-2">
+            <div class="form-row"><label for="w-nombre">Tu nombre</label><input type="text" id="w-nombre" placeholder="Nombre completo"></div>
+            <div class="form-row"><label for="w-tel">Teléfono / WhatsApp</label><input type="tel" id="w-tel" placeholder="33 1234 5678"></div>
+          </div>
+          <div class="form-row"><label for="w-fecha">Fecha preferida</label><input type="date" id="w-fecha"></div>
+        </div>
+
+        <div class="wizard-step" data-step="4">
+          <div class="wizard-summary" id="wizard-summary"></div>
+          <div class="wizard-success" id="wizard-success" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>¡Solicitud enviada!</h3>
+            <p>Te contactaremos por WhatsApp o teléfono para confirmar tu cita en las próximas horas.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="wizard-nav" id="wizard-nav" style="padding:0 clamp(20px,4vw,36px) 30px;">
+        <button class="btn-outline-cream" id="wizard-back" style="visibility:hidden;">Atrás</button>
+        <button class="btn-solid-teal" id="wizard-next">Continuar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="site-logo"><span class="mark">🐾</span> Alaia<span style="color:var(--teal-soft)">Vet</span></a>
+        <p>Clínica veterinaria en Guadalajara con consulta general, cirugía, urgencias 24h, estética y hospedaje para perros, gatos y otras mascotas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul><li><a href="#catalogo">Consulta general</a></li><li><a href="#catalogo">Cirugía</a></li><li><a href="#catalogo">Estética y spa</a></li><li><a href="#catalogo">Hospedaje</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clínica</h4>
+        <ul><li><a href="#como-trabajamos">Cómo trabajamos</a></li><li><a href="#confianza">Urgencias 24h</a></li><li><a href="#testimonios">Testimonios</a></li><li><a href="#cita">Agendar cita</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul><li><a href="tel:+523312345678">33 1234 5678</a></li><li><a href="#">Av. Patria 2450, Zapopan, Jal.</a></li><li><a href="#">Lun–Dom, urgencias 24h</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AlaiaVet Clínica Veterinaria. Todos los derechos reservados.</span>
+      <span><a href="#" data-legal="privacidad">Aviso de privacidad</a> · <a href="#" data-legal="terminos">Términos y condiciones</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     DRAWERS
+========================================================= -->
+<div class="drawer-backdrop" id="fav-drawer-backdrop">
+  <div class="drawer-panel">
+    <div class="drawer-head"><h3>Servicios guardados</h3><button class="drawer-close" data-drawer-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="drawer-body" id="fav-drawer-body"></div>
+  </div>
+</div>
+<div class="drawer-backdrop" id="compare-drawer-backdrop">
+  <div class="drawer-panel" style="width:min(720px,94vw);">
+    <div class="drawer-head"><h3>Comparar servicios</h3><button class="drawer-close" data-drawer-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="drawer-body" id="compare-drawer-body"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL DE DETALLE
+========================================================= -->
+<div class="mkt-backdrop" id="mkt-backdrop">
+  <div class="mkt-modal">
+    <button class="mkt-close" id="mkt-close" aria-label="Cerrar">✕</button>
+    <div class="mkt-gallery">
+      <img id="mkt-gallery-img" src="" alt="">
+      <span class="mkt-gallery-status" id="mkt-gallery-status"></span>
+      <button class="mkt-gallery-arrow prev" id="mkt-gallery-prev" aria-label="Anterior">‹</button>
+      <button class="mkt-gallery-arrow next" id="mkt-gallery-next" aria-label="Siguiente">›</button>
+      <div class="mkt-gallery-nav" id="mkt-gallery-dots"></div>
+    </div>
+    <div class="mkt-body">
+      <span class="mkt-tag" id="mkt-cat"></span>
+      <h2 class="mkt-title" id="mkt-title"></h2>
+      <div class="mkt-loc" id="mkt-loc"></div>
+      <div class="mkt-price-row">
+        <span class="mkt-price" id="mkt-price"></span>
+        <span class="mkt-price-label">Precio estimado</span>
+      </div>
+      <div class="mkt-meta-row">
+        <div class="mkt-meta-item"><b id="mkt-m2"></b><span>Minutos aprox.</span></div>
+        <div class="mkt-meta-item"><b id="mkt-duracion"></b><span>Sesiones</span></div>
+        <div class="mkt-meta-item"><b id="mkt-anio"></b><span>Disponible desde</span></div>
+        <div class="mkt-meta-item"><b id="mkt-cimentacion"></b><span>Especie recomendada</span></div>
+      </div>
+      <div class="mkt-desc" id="mkt-desc"></div>
+      <div class="mkt-options">
+        <h4>Incluye</h4>
+        <ul id="mkt-materiales"></ul>
+      </div>
+      <div class="mkt-note" id="mkt-arqueo-note" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>Este servicio requiere valoración previa con un médico veterinario antes de confirmarse.</span>
+      </div>
+      <div class="mkt-testi" id="mkt-testi"></div>
+      <div class="mkt-cta-row">
+        <button class="btn-solid-teal" id="mkt-cta-visita">Agendar este servicio</button>
+        <button class="btn-outline-cream" id="mkt-cta-chat">Preguntar al asistente</button>
+      </div>
+      <div class="mkt-related">
+        <h4>Servicios relacionados</h4>
+        <div class="mkt-related-grid" id="mkt-related"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTROS MODAL MÓVIL -->
+<div class="filtros-modal-backdrop" id="filtros-modal-backdrop">
+  <div class="filtros-modal-sheet">
+    <div class="filtros-modal-head"><h3>Filtros</h3><button class="filtros-modal-close" id="filtros-modal-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div id="filtros-panel-mobile"></div>
+    <button class="btn-solid-teal" id="filtros-modal-apply" style="width:100%;margin-top:16px;">Ver resultados</button>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<!-- =========================================================
+     CHATBOT
+========================================================= -->
+<button class="chat-launcher" id="chat-launcher" aria-label="Abrir chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+</button>
+<div class="chat-window" id="chat-window">
+  <div class="chat-head">
+    <span class="ch-avatar">🐾</span>
+    <div><b>Asistente AlaiaVet</b><span>En línea</span></div>
+    <button class="chat-close" id="chat-close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="chat-quick" id="chat-quick"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Escribe tu mensaje…">
+    <button class="chat-send-btn" id="chat-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATOS: CATÁLOGO DE SERVICIOS
+========================================================= */
+window.__catalogo = [
+{"id":"s1","nombre":"Consulta General Canina","categoria":"consulta","categoriaLabel":"Consulta general","ubicacion":"Consultorio 1 · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":30,"precio":450,"duracion":1,"seed":"vet-consulta-canina-1","materiales":["Exploración física completa","Revisión de peso y temperatura","Receta médica si aplica"],"cimentacion":"Perros","arqueo":false,"destacada":true,"descripcion":["La consulta general es el punto de partida para cualquier padecimiento: revisamos signos vitales, peso, mucosas y estado general de tu perro para identificar la causa del malestar.","Incluye orientación sobre alimentación, desparasitación y calendario de vacunación según la edad de tu mascota.","Se realiza en consultorio con cita previa; la duración promedio es de 30 minutos e incluye seguimiento por WhatsApp durante 48 horas."],"testimonio":{"nombre":"Marisol Peña","texto":"Detectaron a tiempo un problema renal en mi perro que otro veterinario había pasado por alto.","avatar":"marisol-pena-s1","rating":5},"galeria":["vet-consulta-canina-1-g1","vet-consulta-canina-1-g2","vet-consulta-canina-1-g3","vet-consulta-canina-1-g4"]},
+{"id":"s2","nombre":"Consulta General Felina","categoria":"consulta","categoriaLabel":"Consulta general","ubicacion":"Consultorio 2 · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":30,"precio":480,"duracion":1,"seed":"vet-consulta-felina-2","materiales":["Manejo de bajo estrés para gatos","Exploración física completa","Receta médica si aplica"],"cimentacion":"Gatos","arqueo":false,"destacada":false,"descripcion":["Consulta especializada en medicina felina, con técnicas de manejo de bajo estrés para que la visita sea lo menos traumática posible para tu gato.","Revisamos estado general, peso, dentición y detectamos signos tempranos de enfermedades comunes en felinos como problemas renales o urinarios.","Espacio separado de perros en sala de espera para reducir el estrés de tu gato antes de la consulta."],"testimonio":{"nombre":"Renata Solís","texto":"Mi gata es muy nerviosa y aquí supieron manejarla sin necesidad de sedarla.","avatar":"renata-solis-s2","rating":5},"galeria":["vet-consulta-felina-2-g1","vet-consulta-felina-2-g2","vet-consulta-felina-2-g3","vet-consulta-felina-2-g4"]},
+{"id":"s3","nombre":"Esterilización Canina","categoria":"cirugia","categoriaLabel":"Cirugía","ubicacion":"Quirófano · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":90,"precio":1850,"duracion":1,"seed":"vet-esteriliza-canina-3","materiales":["Valoración preanestésica","Cirugía con anestesia general","Hospitalización el mismo día","Medicamento post-operatorio"],"cimentacion":"Perros","arqueo":true,"destacada":true,"descripcion":["La esterilización canina previene enfermedades reproductivas y contribuye al control poblacional responsable. Incluye valoración preanestésica con estudios de sangre.","El procedimiento se realiza con anestesia general monitoreada y tu perro permanece en observación durante todo el día antes de regresar a casa.","Entregamos indicaciones por escrito, collar isabelino y seguimiento telefónico a las 48 horas para revisar la recuperación."],"testimonio":{"nombre":"Héctor Villalobos","texto":"La recuperación fue rapidísima, se notó que cuidaron cada detalle durante la cirugía.","avatar":"hector-villalobos-s3","rating":5},"galeria":["vet-esteriliza-canina-3-g1","vet-esteriliza-canina-3-g2","vet-esteriliza-canina-3-g3","vet-esteriliza-canina-3-g4"]},
+{"id":"s4","nombre":"Esterilización Felina","categoria":"cirugia","categoriaLabel":"Cirugía","ubicacion":"Quirófano · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":90,"precio":1650,"duracion":1,"seed":"vet-esteriliza-felina-4","materiales":["Valoración preanestésica","Cirugía con anestesia general","Hospitalización el mismo día","Medicamento post-operatorio"],"cimentacion":"Gatos","arqueo":true,"destacada":false,"descripcion":["La esterilización felina reduce riesgos de enfermedades y comportamientos asociados al celo. El procedimiento incluye valoración preanestésica completa.","Tu gato permanece en observación en un área separada y silenciosa durante toda la recuperación anestésica.","Entregamos indicaciones de cuidado post-operatorio y agendamos revisión de puntos a los 10 días sin costo adicional."],"testimonio":{"nombre":"Diego Montemayor","texto":"Muy profesionales, nos explicaron cada paso antes de operar a nuestra gata.","avatar":"diego-montemayor-s4","rating":5},"galeria":["vet-esteriliza-felina-4-g1","vet-esteriliza-felina-4-g2","vet-esteriliza-felina-4-g3","vet-esteriliza-felina-4-g4"]},
+{"id":"s5","nombre":"Cirugía de Tejidos Blandos","categoria":"cirugia","categoriaLabel":"Cirugía","ubicacion":"Quirófano · Presencial","zona":"Presencial","estado":"obra","estadoLabel":"Requiere valoración previa","anio":2021,"m2":120,"precio":4200,"duracion":1,"seed":"vet-tejidos-blandos-5","materiales":["Estudios de sangre y gabinete","Cirugía con anestesia general","Hospitalización 24-48h","Medicamento post-operatorio"],"cimentacion":"Perros y gatos","arqueo":true,"destacada":true,"descripcion":["Realizamos cirugías de tejidos blandos como extracción de tumores, cuerpos extraños o reparación de heridas, siempre con estudios previos completos.","Contamos con monitor de signos vitales durante toda la cirugía y personal dedicado a la recuperación anestésica de tu mascota.","El precio varía según complejidad; el monto mostrado es un estimado inicial que se confirma tras la valoración presencial."],"testimonio":{"nombre":"Ana Cristina Lugo","texto":"Le sacaron un tumor a mi perrita con muchísimo cuidado, la recuperación fue excelente.","avatar":"ana-lugo-s5","rating":5},"galeria":["vet-tejidos-blandos-5-g1","vet-tejidos-blandos-5-g2","vet-tejidos-blandos-5-g3","vet-tejidos-blandos-5-g4"]},
+{"id":"s6","nombre":"Baño y Corte Estándar","categoria":"estetica","categoriaLabel":"Estética y spa","ubicacion":"Área de estética · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":45,"precio":380,"duracion":1,"seed":"vet-bano-corte-6","materiales":["Baño con shampoo hipoalergénico","Corte de pelo según raza","Corte de uñas","Limpieza de oídos"],"cimentacion":"Perros","arqueo":false,"destacada":false,"descripcion":["Servicio completo de baño y corte adaptado al tipo de pelaje de tu perro, usando productos hipoalergénicos aptos para piel sensible.","Incluye secado profesional, cepillado y revisión rápida de piel para detectar cualquier anomalía durante el proceso.","Ideal como mantenimiento regular cada 4 a 6 semanas para mantener el pelaje y la piel saludables."],"testimonio":{"nombre":"Sofía Aranda","texto":"Mi perro sale oliendo increíble y muy bien cortado, siempre puntuales.","avatar":"sofia-aranda-s6","rating":4},"galeria":["vet-bano-corte-6-g1","vet-bano-corte-6-g2","vet-bano-corte-6-g3","vet-bano-corte-6-g4"]},
+{"id":"s7","nombre":"Spa Felino Relajante","categoria":"estetica","categoriaLabel":"Estética y spa","ubicacion":"Área de estética · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2021,"m2":45,"precio":420,"duracion":1,"seed":"vet-spa-felino-7","materiales":["Baño con manejo de bajo estrés","Cepillado profundo","Corte de uñas","Limpieza de oídos"],"cimentacion":"Gatos","arqueo":false,"destacada":false,"descripcion":["Sesión de spa pensada específicamente para gatos, con técnicas de manejo suave que reducen el estrés propio del baño en felinos.","Incluye cepillado profundo para reducir bolas de pelo y revisión de piel, uñas y oídos como parte del servicio.","Recomendado especialmente para gatos de pelo largo o con dificultad para autolimpiarse."],"testimonio":{"nombre":"Paola Nieto","texto":"Nunca pensé que pudieran bañar a mi gato sin traumas, quedé encantada.","avatar":"paola-nieto-s7","rating":5},"galeria":["vet-spa-felino-7-g1","vet-spa-felino-7-g2","vet-spa-felino-7-g3","vet-spa-felino-7-g4"]},
+{"id":"s8","nombre":"Hospedaje Estándar (por noche)","categoria":"hospedaje","categoriaLabel":"Hospedaje","ubicacion":"Área de hospedaje · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":8,"precio":320,"duracion":1,"seed":"vet-hospedaje-estandar-8","materiales":["Kennel individual con cama","Alimentación incluida","Paseos diarios","Monitoreo de salud básico"],"cimentacion":"Perros y gatos","arqueo":false,"destacada":true,"descripcion":["Espacio seguro y supervisado para tu mascota mientras viajas o tienes compromisos, con kennels individuales según tamaño.","Incluye alimentación con su propia dieta si la traes, paseos programados y monitoreo básico de salud durante toda la estancia.","Puedes solicitar videollamadas para ver a tu mascota durante estancias prolongadas."],"testimonio":{"nombre":"Fernando Casas","texto":"Dejamos a nuestro perro una semana y regresó feliz y con la misma rutina de siempre.","avatar":"fernando-casas-s8","rating":5},"galeria":["vet-hospedaje-estandar-8-g1","vet-hospedaje-estandar-8-g2","vet-hospedaje-estandar-8-g3","vet-hospedaje-estandar-8-g4"]},
+{"id":"s9","nombre":"Hospedaje Premium con Área de Juego","categoria":"hospedaje","categoriaLabel":"Hospedaje","ubicacion":"Área de hospedaje · Presencial","zona":"Presencial","estado":"proxima","estadoLabel":"Próximo a abrir","anio":2026,"m2":16,"precio":520,"duracion":1,"seed":"vet-hospedaje-premium-9","materiales":["Suite individual amplia","Alimentación premium incluida","2 sesiones de juego al día","Reporte fotográfico diario"],"cimentacion":"Perros","arqueo":false,"destacada":true,"descripcion":["Suite de hospedaje ampliada con acceso a área de juego supervisada dos veces al día, ideal para perros muy activos o sociables.","Recibirás reporte fotográfico diario por WhatsApp para que veas cómo está pasando su estancia tu mascota.","Este servicio abre próximamente; puedes agendar tu lugar desde ahora y te contactaremos en cuanto esté disponible."],"testimonio":{"nombre":"Sebastián Caraveo","texto":"Estamos esperando que abra este servicio, la idea del reporte diario nos encanta.","avatar":"sebastian-caraveo-s9","rating":5},"galeria":["vet-hospedaje-premium-9-g1","vet-hospedaje-premium-9-g2","vet-hospedaje-premium-9-g3","vet-hospedaje-premium-9-g4"]},
+{"id":"s10","nombre":"Paquete de Vacunación Anual","categoria":"consulta","categoriaLabel":"Consulta general","ubicacion":"Consultorio · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2020,"m2":30,"precio":1200,"duracion":1,"seed":"vet-vacunacion-10","materiales":["Esquema completo de vacunas del año","Desparasitación interna y externa","Cartilla de vacunación digital"],"cimentacion":"Perros y gatos","arqueo":false,"destacada":false,"descripcion":["Paquete anual que incluye el esquema completo de vacunas recomendado según especie, edad y estilo de vida de tu mascota.","Incluye desparasitación interna y externa, y te llevamos el control en una cartilla digital con recordatorios automáticos.","Ideal para no perder de vista fechas importantes y mantener a tu mascota protegida todo el año."],"testimonio":{"nombre":"Daniela Peña","texto":"Me encanta que me avisan por WhatsApp cuándo toca la siguiente vacuna, ya no se me pasa nada.","avatar":"daniela-pena-s10","rating":5},"galeria":["vet-vacunacion-10-g1","vet-vacunacion-10-g2","vet-vacunacion-10-g3","vet-vacunacion-10-g4"]},
+{"id":"s11","nombre":"Urgencia 24 Horas","categoria":"cirugia","categoriaLabel":"Urgencias","ubicacion":"Guardia médica · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible ahora","anio":2020,"m2":90,"precio":900,"duracion":1,"seed":"vet-urgencia-11","materiales":["Valoración de urgencia inmediata","Estabilización si es necesario","Acceso a quirófano si se requiere"],"cimentacion":"Perros y gatos","arqueo":true,"destacada":true,"descripcion":["Atención de urgencia disponible las 24 horas, los 365 días del año, con médico veterinario de guardia presencial en la clínica.","Ante una emergencia real, estabilizamos primero y explicamos después: la prioridad es la vida de tu mascota.","El costo mostrado corresponde a la valoración de urgencia; procedimientos adicionales se cotizan por separado según el caso."],"testimonio":{"nombre":"Rodrigo Salcedo","texto":"Llegamos a las 3am con nuestro perro y nos atendieron de inmediato, les debemos su vida.","avatar":"rodrigo-salcedo-s11","rating":5},"galeria":["vet-urgencia-11-g1","vet-urgencia-11-g2","vet-urgencia-11-g3","vet-urgencia-11-g4"]},
+{"id":"s12","nombre":"Limpieza Dental con Ultrasonido","categoria":"cirugia","categoriaLabel":"Cirugía","ubicacion":"Quirófano · Presencial","zona":"Presencial","estado":"entregada","estadoLabel":"Disponible","anio":2021,"m2":90,"precio":2400,"duracion":1,"seed":"vet-dental-12","materiales":["Valoración preanestésica","Limpieza con ultrasonido","Pulido dental","Revisión de encías"],"cimentacion":"Perros y gatos","arqueo":true,"destacada":false,"descripcion":["La limpieza dental profesional con ultrasonido elimina el sarro acumulado y previene enfermedad periodontal, bajo anestesia general controlada.","Incluye pulido dental y revisión completa de encías para detectar piezas dañadas que pudieran requerir extracción.","Recomendado al menos una vez al año en mascotas adultas para mantener buena salud bucal y prevenir mal aliento."],"testimonio":{"nombre":"Joaquín Herrera","texto":"El aliento de mi perro mejoró muchísimo y le revisaron todo con mucho cuidado.","avatar":"joaquin-herrera-s12","rating":4},"galeria":["vet-dental-12-g1","vet-dental-12-g2","vet-dental-12-g3","vet-dental-12-g4"]}
+];
+</script>
+
+<script>
+/* =========================================================
+   HELPERS
+========================================================= */
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('es-MX') + ' MXN'; }
+function fmtMoneyShort(n){
+  if(n >= 1000000) return '$' + (n/1000000).toFixed(1).replace('.0','') + 'M';
+  if(n >= 1000) return '$' + Math.round(n/1000) + 'K';
+  return '$' + n;
+}
+window.__toast = function(msg, opts){
+  opts = opts || {};
+  const stack = document.getElementById('toast-stack');
+  const div = document.createElement('div');
+  div.className = 'toast';
+  div.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p></p>`;
+  div.querySelector('p').textContent = msg;
+  if(opts.onClick){ div.style.cursor='pointer'; div.addEventListener('click', opts.onClick); }
+  stack.appendChild(div);
+  const life = opts.life || 5000;
+  setTimeout(() => { div.classList.add('leaving'); setTimeout(() => div.remove(), 260); }, life);
+};
+
+/* =========================================================
+   ESTADO GLOBAL: FAVORITOS Y COMPARADOR
+========================================================= */
+window.__favoritos = new Set();
+window.__comparador = new Set();
+let compareMode = false;
+
+function toggleFavorito(id){
+  if(window.__favoritos.has(id)) window.__favoritos.delete(id);
+  else window.__favoritos.add(id);
+  updateFavCount();
+  renderObrasGrid();
+}
+function updateFavCount(){
+  const el = document.getElementById('fav-count');
+  const n = window.__favoritos.size;
+  if(n > 0){ el.style.display='flex'; el.textContent = n; } else { el.style.display='none'; }
+}
+function updateCompareCount(){
+  const el = document.getElementById('compare-count');
+  const n = window.__comparador.size;
+  if(n > 0){ el.style.display='flex'; el.textContent = n; } else { el.style.display='none'; }
+}
+function toggleComparador(id){
+  if(window.__comparador.has(id)) window.__comparador.delete(id);
+  else{
+    if(window.__comparador.size >= 3){ window.__toast('Puedes comparar hasta 3 servicios a la vez.'); return; }
+    window.__comparador.add(id);
+  }
+  updateCompareCount();
+  renderObrasGrid();
+}
+
+/* =========================================================
+   FILTROS
+========================================================= */
+let filters = {
+  categorias: new Set(),
+  estados: new Set(),
+  zonas: new Set(),
+  precioMin: null, precioMax: null,
+  m2Min: null, m2Max: null,
+  q: '',
+  sort: 'reciente'
+};
+let visibleCount = 12;
+const PAGE_SIZE = 12;
+
+const catLabels = {consulta:'Consulta general', cirugia:'Cirugía / urgencias', estetica:'Estética y spa', hospedaje:'Hospedaje'};
+const estadoLabels = {entregada:'Disponible', obra:'Requiere valoración', proxima:'Próximo a abrir'};
+
+function buildFiltrosPanelHTML(){
+  const data = window.__catalogo;
+  const zonas = [...new Set(data.map(o => o.zona))].sort();
+  function countCat(c){ return data.filter(o => o.categoria === c).length; }
+  function countEstado(e){ return data.filter(o => o.estado === e).length; }
+  function countZona(z){ return data.filter(o => o.zona === z).length; }
+
+  return `
+    <div class="filtro-group">
+      <h4>Tipo de servicio</h4>
+      ${Object.entries(catLabels).map(([k,v]) => `
+        <label class="filtro-check"><input type="checkbox" data-filter-type="categoria" value="${k}"> ${v} <span class="fc-count">${countCat(k)}</span></label>
+      `).join('')}
+    </div>
+    <div class="filtro-group">
+      <h4>Disponibilidad</h4>
+      ${Object.entries(estadoLabels).map(([k,v]) => `
+        <label class="filtro-check"><input type="checkbox" data-filter-type="estado" value="${k}"> ${v} <span class="fc-count">${countEstado(k)}</span></label>
+      `).join('')}
+    </div>
+    <div class="filtro-group">
+      <h4>Modalidad</h4>
+      ${zonas.map(z => `
+        <label class="filtro-check"><input type="checkbox" data-filter-type="zona" value="${z}"> ${z} <span class="fc-count">${countZona(z)}</span></label>
+      `).join('')}
+    </div>
+    <div class="filtro-group">
+      <h4>Presupuesto (MXN)</h4>
+      <div class="range-row">
+        <select data-filter-type="precioMin"><option value="">Mín.</option><option value="300">$300</option><option value="600">$600</option><option value="1200">$1,200</option><option value="2000">$2,000</option><option value="3000">$3,000</option></select>
+        <span>—</span>
+        <select data-filter-type="precioMax"><option value="">Máx.</option><option value="600">$600</option><option value="1200">$1,200</option><option value="2000">$2,000</option><option value="3000">$3,000</option><option value="999999">Sin límite</option></select>
+      </div>
+    </div>
+    <div class="filtro-group">
+      <h4>Duración (minutos)</h4>
+      <div class="range-row">
+        <select data-filter-type="m2Min"><option value="">Mín.</option><option value="10">10</option><option value="30">30</option><option value="60">60</option><option value="90">90</option></select>
+        <span>—</span>
+        <select data-filter-type="m2Max"><option value="">Máx.</option><option value="30">30</option><option value="60">60</option><option value="90">90</option><option value="9999">Sin límite</option></select>
+      </div>
+    </div>
+    <button class="filtro-clear-btn" type="button">Limpiar filtros</button>
+  `;
+}
+
+function attachFiltroListeners(container){
+  container.querySelectorAll('[data-filter-type="categoria"]').forEach(cb => cb.addEventListener('change', () => {
+    if(cb.checked) filters.categorias.add(cb.value); else filters.categorias.delete(cb.value);
+    syncFilterUI(); applyFilters();
+  }));
+  container.querySelectorAll('[data-filter-type="estado"]').forEach(cb => cb.addEventListener('change', () => {
+    if(cb.checked) filters.estados.add(cb.value); else filters.estados.delete(cb.value);
+    syncFilterUI(); applyFilters();
+  }));
+  container.querySelectorAll('[data-filter-type="zona"]').forEach(cb => cb.addEventListener('change', () => {
+    if(cb.checked) filters.zonas.add(cb.value); else filters.zonas.delete(cb.value);
+    syncFilterUI(); applyFilters();
+  }));
+  container.querySelector('[data-filter-type="precioMin"]').addEventListener('change', function(){ filters.precioMin = this.value ? parseInt(this.value) : null; syncFilterUI(); applyFilters(); });
+  container.querySelector('[data-filter-type="precioMax"]').addEventListener('change', function(){ filters.precioMax = this.value ? parseInt(this.value) : null; syncFilterUI(); applyFilters(); });
+  container.querySelector('[data-filter-type="m2Min"]').addEventListener('change', function(){ filters.m2Min = this.value ? parseInt(this.value) : null; syncFilterUI(); applyFilters(); });
+  container.querySelector('[data-filter-type="m2Max"]').addEventListener('change', function(){ filters.m2Max = this.value ? parseInt(this.value) : null; syncFilterUI(); applyFilters(); });
+  const clearBtn = container.querySelector('.filtro-clear-btn');
+  clearBtn.addEventListener('click', () => {
+    filters = {categorias:new Set(), estados:new Set(), zonas:new Set(), precioMin:null, precioMax:null, m2Min:null, m2Max:null, q:filters.q, sort:filters.sort};
+    syncFilterUI(); applyFilters();
+  });
+}
+
+function syncFilterUI(){
+  [document.getElementById('filtros-panel-desktop'), document.getElementById('filtros-panel-mobile')].forEach(panel => {
+    if(!panel) return;
+    panel.querySelectorAll('[data-filter-type="categoria"]').forEach(cb => cb.checked = filters.categorias.has(cb.value));
+    panel.querySelectorAll('[data-filter-type="estado"]').forEach(cb => cb.checked = filters.estados.has(cb.value));
+    panel.querySelectorAll('[data-filter-type="zona"]').forEach(cb => cb.checked = filters.zonas.has(cb.value));
+    const pMin = panel.querySelector('[data-filter-type="precioMin"]'); if(pMin) pMin.value = filters.precioMin || '';
+    const pMax = panel.querySelector('[data-filter-type="precioMax"]'); if(pMax) pMax.value = filters.precioMax || '';
+    const mMin = panel.querySelector('[data-filter-type="m2Min"]'); if(mMin) mMin.value = filters.m2Min || '';
+    const mMax = panel.querySelector('[data-filter-type="m2Max"]'); if(mMax) mMax.value = filters.m2Max || '';
+  });
+}
+
+function initFiltrosPanels(){
+  const desktop = document.getElementById('filtros-panel-desktop');
+  const mobile = document.getElementById('filtros-panel-mobile');
+  desktop.innerHTML = buildFiltrosPanelHTML();
+  mobile.innerHTML = buildFiltrosPanelHTML();
+  attachFiltroListeners(desktop);
+  attachFiltroListeners(mobile);
+}
+
+function getFilteredSorted(){
+  let list = window.__catalogo.filter(o => {
+    if(filters.categorias.size && !filters.categorias.has(o.categoria)) return false;
+    if(filters.estados.size && !filters.estados.has(o.estado)) return false;
+    if(filters.zonas.size && !filters.zonas.has(o.zona)) return false;
+    if(filters.precioMin !== null && o.precio < filters.precioMin) return false;
+    if(filters.precioMax !== null && o.precio > filters.precioMax) return false;
+    if(filters.m2Min !== null && o.m2 < filters.m2Min) return false;
+    if(filters.m2Max !== null && o.m2 > filters.m2Max) return false;
+    if(filters.q){
+      const q = filters.q.toLowerCase();
+      if(!o.nombre.toLowerCase().includes(q) && !o.ubicacion.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  switch(filters.sort){
+    case 'precio-asc': list.sort((a,b) => a.precio - b.precio); break;
+    case 'precio-desc': list.sort((a,b) => b.precio - a.precio); break;
+    case 'm2-desc': list.sort((a,b) => b.m2 - a.m2); break;
+    case 'm2-asc': list.sort((a,b) => a.m2 - b.m2); break;
+    default: list.sort((a,b) => (b.destacada - a.destacada) || (b.anio - a.anio));
+  }
+  return list;
+}
+
+function applyFilters(){
+  visibleCount = PAGE_SIZE;
+  renderObrasGrid();
+}
+
+/* =========================================================
+   RENDER DEL CATÁLOGO
+========================================================= */
+function renderObrasGrid(){
+  const grid = document.getElementById('obras-grid');
+  const list = getFilteredSorted();
+  const shown = list.slice(0, visibleCount);
+
+  document.getElementById('results-showing').textContent = shown.length;
+  document.getElementById('results-total').textContent = list.length;
+  document.getElementById('load-more-wrap').style.display = shown.length < list.length ? 'block' : 'none';
+
+  if(list.length === 0){
+    grid.innerHTML = `<div class="empty-catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg><p>No encontramos servicios con esos filtros. Intenta ajustar tu búsqueda.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = shown.map(o => `
+    <div class="obra-card" data-id="${o.id}">
+      <div class="obra-card-img-wrap">
+        <img src="https://picsum.photos/seed/${o.seed}/500/375" alt="${o.nombre}" loading="lazy">
+        <span class="obra-card-status ${o.estado}">${o.estadoLabel}</span>
+        <button class="obra-card-fav ${window.__favoritos.has(o.id)?'is-fav':''}" data-fav-id="${o.id}" aria-label="Guardar en favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+        </button>
+        <label class="obra-card-compare-check ${compareMode?'show':''}"><input type="checkbox" data-compare-id="${o.id}" ${window.__comparador.has(o.id)?'checked':''} onclick="event.stopPropagation()"> Comparar</label>
+      </div>
+      <div class="obra-card-body">
+        <span class="obra-card-cat">${o.categoriaLabel}</span>
+        <h3 class="obra-card-name">${o.nombre}</h3>
+        <div class="obra-card-loc">${o.ubicacion}</div>
+        <div class="obra-card-meta-row">
+          <div class="obra-card-price">${fmtMoney(o.precio)}<span>Precio estimado</span></div>
+          <div class="obra-card-m2">${o.m2} min aprox.</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.obra-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if(e.target.closest('[data-fav-id]') || e.target.closest('[data-compare-id]')) return;
+      openObraModal(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('[data-fav-id]').forEach(btn => {
+    btn.addEventListener('click', () => toggleFavorito(btn.dataset.favId));
+  });
+  grid.querySelectorAll('[data-compare-id]').forEach(cb => {
+    cb.addEventListener('change', () => toggleComparador(cb.dataset.compareId));
+  });
+}
+
+document.getElementById('load-more-btn').addEventListener('click', () => {
+  visibleCount += PAGE_SIZE;
+  renderObrasGrid();
+});
+document.getElementById('cat-search-input').addEventListener('input', function(){ filters.q = this.value; applyFilters(); });
+document.getElementById('cat-sort-select').addEventListener('change', function(){ filters.sort = this.value; applyFilters(); });
+
+document.getElementById('compare-mode-check').addEventListener('change', function(){
+  compareMode = this.checked;
+  renderObrasGrid();
+});
+
+/* MODAL FILTROS MÓVIL */
+const filtrosModalBackdrop = document.getElementById('filtros-modal-backdrop');
+document.getElementById('filtros-toggle-btn').addEventListener('click', () => filtrosModalBackdrop.classList.add('is-open'));
+document.getElementById('filtros-modal-close').addEventListener('click', () => filtrosModalBackdrop.classList.remove('is-open'));
+document.getElementById('filtros-modal-apply').addEventListener('click', () => filtrosModalBackdrop.classList.remove('is-open'));
+filtrosModalBackdrop.addEventListener('click', e => { if(e.target === filtrosModalBackdrop) filtrosModalBackdrop.classList.remove('is-open'); });
+
+/* =========================================================
+   MODAL DE DETALLE DE SERVICIO
+========================================================= */
+let mktCurrent = null;
+let mktGalIdx = 0;
+
+function openObraModal(id){
+  const o = window.__catalogo.find(x => x.id === id);
+  if(!o) return;
+  mktCurrent = o;
+  mktGalIdx = 0;
+  renderMktGallery();
+
+  document.getElementById('mkt-cat').textContent = o.categoriaLabel;
+  document.getElementById('mkt-title').textContent = o.nombre;
+  document.getElementById('mkt-loc').textContent = `${o.ubicacion} · Desde ${o.anio}`;
+  document.getElementById('mkt-price').textContent = fmtMoney(o.precio);
+  document.getElementById('mkt-m2').textContent = o.m2;
+  document.getElementById('mkt-duracion').textContent = o.duracion;
+  document.getElementById('mkt-anio').textContent = o.anio;
+  document.getElementById('mkt-cimentacion').textContent = o.cimentacion;
+  document.getElementById('mkt-desc').innerHTML = o.descripcion.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('mkt-materiales').innerHTML = o.materiales.map(m => `<li>${m}</li>`).join('');
+  document.getElementById('mkt-arqueo-note').style.display = o.arqueo ? 'flex' : 'none';
+
+  const t = o.testimonio;
+  document.getElementById('mkt-testi').innerHTML = `
+    <img src="https://i.pravatar.cc/100?u=${t.avatar}" alt="">
+    <div>
+      <div class="mt-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+      <p>"${t.texto}"</p>
+      <span>${t.nombre} — Cliente, ${o.nombre}</span>
+    </div>
+  `;
+
+  const related = window.__catalogo.filter(x => x.categoria === o.categoria && x.id !== o.id).slice(0,3);
+  const fallback = related.length ? related : window.__catalogo.filter(x => x.id !== o.id).slice(0,3);
+  document.getElementById('mkt-related').innerHTML = fallback.map(r => `
+    <div class="mkt-related-card" data-id="${r.id}">
+      <img src="https://picsum.photos/seed/${r.seed}/400/300" alt="${r.nombre}" loading="lazy">
+      <div class="r-info"><div class="r-name">${r.nombre}</div><div class="r-loc">${r.ubicacion}</div></div>
+    </div>
+  `).join('');
+  document.querySelectorAll('#mkt-related .mkt-related-card').forEach(card => {
+    card.addEventListener('click', () => openObraModal(card.dataset.id));
+  });
+
+  document.getElementById('mkt-backdrop').classList.add('is-open');
+  document.addEventListener('keydown', mktKeyHandler);
+}
+
+function renderMktGallery(){
+  const o = mktCurrent;
+  document.getElementById('mkt-gallery-img').src = `https://picsum.photos/seed/${o.galeria[mktGalIdx]}/1200/675`;
+  document.getElementById('mkt-gallery-img').alt = `Fotografía ${mktGalIdx+1} de ${o.nombre}`;
+  const statusEl = document.getElementById('mkt-gallery-status');
+  statusEl.className = 'mkt-gallery-status ' + o.estado;
+  statusEl.textContent = o.estadoLabel;
+  document.getElementById('mkt-gallery-dots').innerHTML = o.galeria.map((g,i) => `<span class="mkt-gallery-dot ${i===mktGalIdx?'is-active':''}" data-i="${i}"></span>`).join('');
+  document.querySelectorAll('#mkt-gallery-dots .mkt-gallery-dot').forEach(dot => {
+    dot.addEventListener('click', () => { mktGalIdx = parseInt(dot.dataset.i); renderMktGallery(); });
+  });
+}
+function mktNext(){ mktGalIdx = (mktGalIdx+1) % mktCurrent.galeria.length; renderMktGallery(); }
+function mktPrev(){ mktGalIdx = (mktGalIdx-1+mktCurrent.galeria.length) % mktCurrent.galeria.length; renderMktGallery(); }
+function closeObraModal(){ document.getElementById('mkt-backdrop').classList.remove('is-open'); document.removeEventListener('keydown', mktKeyHandler); }
+function mktKeyHandler(e){
+  if(e.key === 'Escape') closeObraModal();
+  if(e.key === 'ArrowRight') mktNext();
+  if(e.key === 'ArrowLeft') mktPrev();
+}
+document.getElementById('mkt-close').addEventListener('click', closeObraModal);
+document.getElementById('mkt-gallery-next').addEventListener('click', mktNext);
+document.getElementById('mkt-gallery-prev').addEventListener('click', mktPrev);
+document.getElementById('mkt-backdrop').addEventListener('click', e => { if(e.target.id === 'mkt-backdrop') closeObraModal(); });
+document.getElementById('mkt-cta-visita').addEventListener('click', () => {
+  window.__toast(`Solicitud para "${mktCurrent.nombre}" enviada. Te contactaremos para confirmar tu cita.`);
+});
+document.getElementById('mkt-cta-chat').addEventListener('click', () => {
+  closeObraModal();
+  document.getElementById('chat-launcher').click();
+  setTimeout(() => {
+    const input = document.getElementById('chat-input');
+    input.value = `Cuéntame más sobre ${mktCurrent.nombre}`;
+    document.getElementById('chat-send').click();
+  }, 350);
+});
+
+/* =========================================================
+   TESTIMONIOS
+========================================================= */
+(function(){
+  const picks = window.__catalogo.filter(o => o.estado === 'entregada');
+  const shuffled = [...picks].sort(() => Math.random()-0.5).slice(0,3);
+  document.getElementById('testi-grid').innerHTML = shuffled.map(o => `
+    <div class="testi-card">
+      <div class="testi-stars">${'★'.repeat(o.testimonio.rating)}${'☆'.repeat(5-o.testimonio.rating)}</div>
+      <p class="testi-text">"${o.testimonio.texto}"</p>
+      <div class="testi-person">
+        <img src="https://i.pravatar.cc/100?u=${o.testimonio.avatar}" alt="">
+        <div><b>${o.testimonio.nombre}</b><span>${o.categoriaLabel} · ${o.nombre}</span></div>
+      </div>
+    </div>
+  `).join('');
+})();
+
+/* =========================================================
+   DRAWERS — FAVORITOS Y COMPARADOR
+========================================================= */
+const favDrawer = document.getElementById('fav-drawer-backdrop');
+const compareDrawer = document.getElementById('compare-drawer-backdrop');
+
+function renderFavDrawer(){
+  const body = document.getElementById('fav-drawer-body');
+  const items = [...window.__favoritos].map(id => window.__catalogo.find(o => o.id === id)).filter(Boolean);
+  if(items.length === 0){
+    body.innerHTML = `<div class="drawer-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg><p>Aún no has guardado ningún servicio. Toca el corazón en cualquier ficha para guardarlo aquí.</p></div>`;
+    return;
+  }
+  body.innerHTML = items.map(o => `
+    <div class="fav-item">
+      <img src="https://picsum.photos/seed/${o.seed}/200/160" alt="" data-open-id="${o.id}">
+      <div class="fi-info" data-open-id="${o.id}"><b>${o.nombre}</b><span>${o.ubicacion} · ${fmtMoneyShort(o.precio)}</span></div>
+      <button class="fi-remove" data-remove-id="${o.id}" aria-label="Quitar de favoritos">✕</button>
+    </div>
+  `).join('');
+  body.querySelectorAll('[data-open-id]').forEach(el => el.addEventListener('click', () => { closeDrawers(); openObraModal(el.dataset.openId); }));
+  body.querySelectorAll('[data-remove-id]').forEach(btn => btn.addEventListener('click', () => { toggleFavorito(btn.dataset.removeId); renderFavDrawer(); }));
+}
+
+function renderCompareDrawer(){
+  const body = document.getElementById('compare-drawer-body');
+  const items = [...window.__comparador].map(id => window.__catalogo.find(o => o.id === id)).filter(Boolean);
+  if(items.length === 0){
+    body.innerHTML = `<div class="drawer-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><p>Activa el comparador en el catálogo y selecciona hasta 3 servicios para compararlos aquí.</p></div>`;
+    return;
+  }
+  const rows = [
+    {label:'Precio', get:o=>fmtMoney(o.precio)},
+    {label:'Duración', get:o=>o.m2+' min'},
+    {label:'Categoría', get:o=>o.categoriaLabel},
+    {label:'Disponibilidad', get:o=>o.estadoLabel},
+    {label:'Recomendado para', get:o=>o.cimentacion},
+  ];
+  body.innerHTML = `<table class="compare-table"><tbody>
+    <tr><th></th>${items.map(o=>`<td><img src="https://picsum.photos/seed/${o.seed}/300/225" alt=""><b style="font-size:0.86rem;">${o.nombre}</b></td>`).join('')}</tr>
+    ${rows.map(r => `<tr><th>${r.label}</th>${items.map(o=>`<td>${r.get(o)}</td>`).join('')}</tr>`).join('')}
+  </tbody></table>`;
+}
+
+document.getElementById('fav-toggle-btn').addEventListener('click', () => { renderFavDrawer(); favDrawer.classList.add('is-open'); });
+document.getElementById('compare-toggle-btn').addEventListener('click', () => { renderCompareDrawer(); compareDrawer.classList.add('is-open'); });
+function closeDrawers(){ favDrawer.classList.remove('is-open'); compareDrawer.classList.remove('is-open'); }
+document.querySelectorAll('[data-drawer-close]').forEach(btn => btn.addEventListener('click', closeDrawers));
+[favDrawer, compareDrawer].forEach(d => d.addEventListener('click', e => { if(e.target === d) closeDrawers(); }));
+
+/* =========================================================
+   WIZARD DE CITA
+========================================================= */
+(function(){
+  let currentStep = 1;
+  const totalSteps = 4;
+  const wizData = { tipo: null, mascota:'', especie:'', edad:'', peso:'', motivo:'', nombre:'', tel:'', fecha:'' };
+
+  function renderProgress(){
+    document.getElementById('wizard-progress').innerHTML = Array.from({length:totalSteps}).map((_,i) =>
+      `<span class="wp-seg ${i < currentStep ? 'is-done' : ''}"></span>`
+    ).join('');
+  }
+  function showStep(n){
+    document.querySelectorAll('.wizard-step').forEach(s => s.classList.toggle('is-active', parseInt(s.dataset.step) === n));
+    document.getElementById('wizard-back').style.visibility = n === 1 ? 'hidden' : 'visible';
+    const nextBtn = document.getElementById('wizard-next');
+    if(n === totalSteps){
+      nextBtn.textContent = 'Confirmar cita';
+    } else {
+      nextBtn.textContent = 'Continuar';
+    }
+    renderProgress();
+  }
+
+  document.querySelectorAll('#wizard-tipo-cards .opcion-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('#wizard-tipo-cards .opcion-card').forEach(c => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+      wizData.tipo = card.dataset.tipo;
+    });
+  });
+
+  function buildSummary(){
+    const tipoLabels = {consulta:'Consulta general', cirugia:'Cirugía', estetica:'Estética', hospedaje:'Hospedaje'};
+    document.getElementById('wizard-summary').innerHTML = `
+      <div class="ws-row"><span>Servicio</span><b>${tipoLabels[wizData.tipo] || '—'}</b></div>
+      <div class="ws-row"><span>Mascota</span><b>${wizData.mascota || '—'} (${wizData.especie || '—'})</b></div>
+      <div class="ws-row"><span>Motivo</span><b>${wizData.motivo || '—'}</b></div>
+      <div class="ws-row"><span>Contacto</span><b>${wizData.nombre || '—'} · ${wizData.tel || '—'}</b></div>
+      <div class="ws-row"><span>Fecha preferida</span><b>${wizData.fecha || '—'}</b></div>
+    `;
+  }
+
+  document.getElementById('wizard-next').addEventListener('click', () => {
+    if(currentStep === 1 && !wizData.tipo){ window.__toast('Selecciona un tipo de servicio para continuar.'); return; }
+    if(currentStep === 2){
+      wizData.mascota = document.getElementById('w-mascota').value;
+      wizData.especie = document.getElementById('w-especie').value;
+      wizData.edad = document.getElementById('w-edad').value;
+      wizData.peso = document.getElementById('w-peso').value;
+      wizData.motivo = document.getElementById('w-motivo').value;
+    }
+    if(currentStep === 3){
+      wizData.nombre = document.getElementById('w-nombre').value;
+      wizData.tel = document.getElementById('w-tel').value;
+      wizData.fecha = document.getElementById('w-fecha').value;
+      if(!wizData.nombre || !wizData.tel){ window.__toast('Necesitamos tu nombre y teléfono para confirmar la cita.'); return; }
+    }
+    if(currentStep === 4){
+      document.getElementById('wizard-summary').style.display = 'none';
+      document.getElementById('wizard-success').style.display = 'block';
+      document.getElementById('wizard-next').style.display = 'none';
+      document.getElementById('wizard-back').style.visibility = 'hidden';
+      window.__toast('¡Tu solicitud de cita fue enviada con éxito!');
+      return;
+    }
+    currentStep++;
+    if(currentStep === 4) buildSummary();
+    showStep(currentStep);
+  });
+  document.getElementById('wizard-back').addEventListener('click', () => {
+    if(currentStep === 1) return;
+    currentStep--;
+    showStep(currentStep);
+  });
+  showStep(1);
+})();
+
+/* =========================================================
+   CHATBOT
+========================================================= */
+(function(){
+  const launcher = document.getElementById('chat-launcher');
+  const win = document.getElementById('chat-window');
+  const closeBtn = document.getElementById('chat-close');
+  const body = document.getElementById('chat-body');
+  const quick = document.getElementById('chat-quick');
+  const input = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send');
+
+  const respuestas = [
+    { match: /precio|costo|cu[aá]nto cuesta|tarifa/i,
+      reply: 'Los precios varían según el servicio. Consulta general desde $450, cirugías desde $1,650, estética desde $380 y hospedaje desde $320 por noche. Puedes ver el detalle completo en el catálogo.',
+      action: 'goto-catalogo' },
+    { match: /urgencia|emergencia|24 horas|de noche/i,
+      reply: 'Atendemos urgencias las 24 horas, los 365 días del año, con médico de guardia presencial. Si es una emergencia real, ven directamente a la clínica; no esperes confirmación por chat.' },
+    { match: /vacuna|desparasit/i,
+      reply: 'Tenemos un paquete de vacunación anual que incluye esquema completo y desparasitación, con recordatorios automáticos por WhatsApp.' },
+    { match: /esteriliza|castrar|castraci[oó]n/i,
+      reply: 'Hacemos esterilización canina y felina con valoración preanestésica incluida. La recuperación es el mismo día, con collar isabelino y seguimiento a 48 horas.' },
+    { match: /ba[ñn]o|corte|estilista|spa|estetica|estética/i,
+      reply: 'En estética tenemos baño y corte para perros y spa relajante para gatos con manejo de bajo estrés. Ambos incluyen limpieza de oídos y corte de uñas.' },
+    { match: /hospedaje|dejar a mi|guarder[ií]a|cuidado mientras/i,
+      reply: 'Contamos con hospedaje estándar y una opción premium con área de juego y reporte fotográfico diario. ¿Quieres que te lleve al catálogo para ver disponibilidad?',
+      action: 'goto-catalogo' },
+    { match: /d[oó]nde|ubicaci[oó]n|direcci[oó]n/i,
+      reply: 'Estamos en Av. Patria 2450, Zapopan, Jalisco, muy cerca de Guadalajara. Abrimos todos los días, con guardia de urgencias 24h.' },
+    { match: /favoritos|comparar|comparador/i,
+      reply: 'Puedes guardar servicios que te interesen con el ícono de corazón, y activar el comparador para ver hasta 3 servicios lado a lado desde el catálogo.' },
+    { match: /cita|agendar|reservar/i,
+      reply: 'Puedes agendar tu cita en 4 pasos rápidos desde la sección de agenda. Te llevo directo.',
+      action: 'goto-cita' },
+    { match: /hola|buenas|qu[eé] tal|buen d[ií]a/i,
+      reply: '¡Hola! 🐾 Soy el asistente de AlaiaVet. Puedo ayudarte con precios, urgencias, vacunas o mostrarte el catálogo de servicios. ¿En qué te ayudo?' },
+    { match: /gracias/i, reply: 'Con gusto, aquí sigo si necesitas algo más para tu mascota.' },
+  ];
+  const fallback = 'No estoy seguro de haber entendido bien. Puedo ayudarte con precios, urgencias, vacunas, estética, hospedaje o mostrarte el catálogo completo. ¿Podrías darme un poco más de detalle?';
+
+  const quickPool = [
+    '¿Cuánto cuesta una consulta?','¿Atienden urgencias de noche?','¿Hacen esterilización?','¿Tienen hospedaje?',
+    '¿Dónde están ubicados?','Ver catálogo de servicios','¿Cómo agendo una cita?','¿Cómo funciona el comparador?'
+  ];
+  function pickQuick(n){
+    const shuffled = [...quickPool].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, n);
+  }
+
+  function addMsg(text, who, imgUrl, imgCaption){
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.textContent = text;
+    if(imgUrl){
+      const figure = document.createElement('div');
+      figure.className = 'chat-msg-img';
+      figure.innerHTML = `<img src="${imgUrl}" alt="${imgCaption||''}" loading="lazy">${imgCaption ? `<span>${imgCaption}</span>` : ''}`;
+      div.appendChild(figure);
+    }
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+  function showTyping(){
+    const div = document.createElement('div');
+    div.className = 'chat-typing';
+    div.id = 'chat-typing-indicator';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+  function hideTyping(){
+    const t = document.getElementById('chat-typing-indicator');
+    if(t) t.remove();
+  }
+  function renderQuick(){
+    quick.classList.remove('is-hidden');
+    quick.innerHTML = pickQuick(3).map(q => `<button type="button">${q}</button>`).join('');
+    quick.querySelectorAll('button').forEach(b => b.addEventListener('click', () => handleUserMessage(b.textContent)));
+  }
+  function botReply(userText){
+    quick.classList.add('is-hidden');
+    quick.innerHTML = '';
+    showTyping();
+    new Promise(r => setTimeout(r, 650 + Math.random()*450)).then(() => {
+      hideTyping();
+      const match = respuestas.find(r => r.match.test(userText));
+      const reply = match ? match.reply : fallback;
+      addMsg(reply, 'bot', match && match.img, match && match.imgCaption);
+      if(match && match.action === 'goto-cita'){
+        setTimeout(() => document.getElementById('cita').scrollIntoView({behavior:'smooth'}), 400);
+      }
+      if(match && match.action === 'goto-catalogo'){
+        setTimeout(() => document.getElementById('catalogo').scrollIntoView({behavior:'smooth'}), 400);
+      }
+      setTimeout(renderQuick, 300);
+    });
+  }
+  function handleUserMessage(text){
+    if(!text.trim()) return;
+    addMsg(text, 'user');
+    input.value = '';
+    botReply(text);
+  }
+  launcher.addEventListener('click', () => {
+    win.classList.add('is-open');
+    if(!body.dataset.greeted){
+      addMsg('¡Hola! 🐾 Soy el asistente virtual de AlaiaVet. Puedo ayudarte con precios, urgencias, vacunas o mostrarte el catálogo. ¿En qué te ayudo?', 'bot');
+      renderQuick();
+      body.dataset.greeted = '1';
+    }
+    input.focus();
+  });
+  closeBtn.addEventListener('click', () => win.classList.remove('is-open'));
+  sendBtn.addEventListener('click', () => handleUserMessage(input.value));
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') handleUserMessage(input.value); });
+})();
+
+/* =========================================================
+   INICIALIZACIÓN
+========================================================= */
+initFiltrosPanels();
+renderObrasGrid();
+</script>
+</body>
+</html>
